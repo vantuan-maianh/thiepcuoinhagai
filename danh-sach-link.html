@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Link mời từng khách</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#2f3a20;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:auto;padding:22px 16px 60px}h1{font-size:23px;margin:0 0 6px}p{margin:0 0 14px;color:#59604d}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 5px}
+input[type=url],textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #bfc6ae;border-radius:8px;background:#fff;color:inherit}
+:focus-visible{outline:2px solid #5a6e3a;outline-offset:2px}
+#msg{margin:8px 0 0;font-size:14px;color:#9a2f1f}#msg.ok{color:#4a6a24}
+#n{margin:24px 0 4px;font-weight:600}ul{list-style:none;margin:0;padding:0}
+li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 0;border-top:1px solid #dcdfcf}
+li b{flex:1 1 170px;font-weight:500}li.sent b{color:#8a907d}
+button,li a{font:600 14px/1 system-ui,sans-serif;min-height:40px;padding:0 13px;border-radius:8px;border:1px solid #5a6e3a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#3f5226}
+button.p{background:#5a6e3a;color:#fff}button:disabled{opacity:.4;cursor:default}li input{width:20px;height:20px;accent-color:#5a6e3a}
+</style></head><body><main>
+<h1>Link mời từng khách</h1><p>Dán link thiệp nhà gái vào ô đầu tiên, rồi bấm sao chép và gửi cho từng người.</p>
+<label for="b">Link thiệp nhà gái</label><input id="b" type="url" inputmode="url" placeholder="https://ten-cua-ban.github.io/ten-kho/"><div id="msg" role="status"></div>
+<label for="l">Danh sách khách (mỗi dòng một người, thêm bớt tuỳ ý)</label><textarea id="l" rows="7">Bạn Nhung
+Bạn Khánh Linh
+Bạn Nguyệt Anh
+Bạn Nhật Minh
+Bạn Bích Hà
+Bạn Thuỳ Linh
+Gia đình bạn Ngọc
+Gia đình bạn Hạnh
+Gia đình chị Thương
+Em Hoàng
+Anh Mạnh
+Gia đình bạn Thuỷ
+Bạn Ánh
+Bạn Linh
+Anh Phượng
+Bạn Khải
+Bạn Tú
+Bạn Hiếu
+Bạn Lâm
+Bạn Phương Mai
+Bạn Thuý
+Bạn Khánh
+Bạn Thái
+Bạn Hà
+Bạn Hoàng
+Bạn Chiến
+Bạn My
+Bạn Ngọc Mai
+Bạn Hiền
+Bạn Tú Anh
+Bạn Trường
+Bạn Hải Dương
+Bạn Hưng</textarea>
+<label for="t">Lời nhắn ({ten} và {link} tự thay)</label><textarea id="t" rows="4">Trân trọng kính mời {ten} đến dự tiệc cưới của Văn Tuấn & Mai Anh lúc 16:30, Thứ bảy 02/01/2027. Xem thiệp mời tại: {link}</textarea>
+<div id="n"></div><ul id="o"></ul>
+</main><script>
+const $=i=>document.getElementById(i),K='thiep-nha-gai-link';let S={sent:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+['b','l','t'].forEach(i=>{if(typeof S[i]==='string')$(i).value=S[i]});
+const save=()=>{['b','l','t'].forEach(i=>S[i]=$(i).value);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function base(){try{const u=new URL($('b').value.trim());if(!/^https?:$/.test(u.protocol))return'';let p=u.pathname;if(!/\/$|\.html?$/.test(p))p+='/';return u.origin+p}catch(e){return''}}
+const low=n=>n.replace(/^(Bạn|Anh|Chị|Em|Cô|Chú|Bác|Ông|Bà|Cậu|Dì|Gia đình)(?=\s)/,m=>m.toLowerCase());
+async function copy(t,b,lab){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}
+ b.textContent=ok?'Đã chép ✓':'Chưa chép được';setTimeout(()=>b.textContent=lab,1600)}
+function draw(){const B=base(),v=$('b').value.trim(),N=$('l').value.split('\n').map(s=>s.replace(/^\s*\d+\s*[.)]\s*/,'').normalize('NFC').trim()).filter(Boolean);
+ $('msg').className=B?'ok':'';$('msg').textContent=B?'Link đã sẵn sàng. Bấm “Xem thử” một người trước khi gửi.':v?'Link chưa đúng, cần bắt đầu bằng https://':'Cần dán link thiệp để bật các nút bên dưới.';
+ const cnt=()=>$('n').textContent=N.length+' khách, đã gửi '+N.filter(n=>S.sent[n]).length;cnt();$('o').textContent='';
+ N.forEach(n=>{const L=B+'?to='+encodeURIComponent(n),li=document.createElement('li');li.className=S.sent[n]?'sent':'';
+  const c=document.createElement('input');c.type='checkbox';c.checked=!!S.sent[n];c.title='Đã gửi';c.setAttribute('aria-label','Đã gửi cho '+n);c.onchange=()=>{S.sent[n]=c.checked;li.className=c.checked?'sent':'';cnt();save()};
+  const b=document.createElement('b');b.textContent=n;li.append(c,b);
+  const mk=(lab,cl,f)=>{const x=document.createElement('button');x.textContent=lab;x.className=cl;x.disabled=!B;x.onclick=()=>copy(f(),x,lab);li.append(x)};
+  mk('Chép lời mời','p',()=>$('t').value.replaceAll('{ten}',low(n)).replaceAll('{link}',L));mk('Chép link','',()=>L);
+  if(B){const a=document.createElement('a');a.href=L;a.target='_blank';a.rel='noopener';a.textContent='Xem thử';li.append(a)}
+  $('o').append(li)})}
+['b','l','t'].forEach(i=>$(i).addEventListener('input',()=>{save();draw()}));draw();
+</script></body></html>
