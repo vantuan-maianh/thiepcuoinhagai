@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 
 <meta property="og:title" content="Thiệp cưới Văn Tuấn &amp; Mai Anh">
-<meta property="og:description" content="Trân trọng kính mời! 18:00, Thứ bảy 02.01.2027">
+<meta property="og:description" content="Trân trọng kính mời! 17:00, Thứ bảy 02.01.2027">
 <meta property="og:image" content="https://vantuan-maianh.github.io/thiepcuoinhagai/img/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@ const CONFIG={
   music:'vay-cuoi.mp3', musicVolume:.6,   // nhạc nền (để '' nếu không dùng); musicVolume: 0 → 1
   autoOpen:true, openDelay:200,   // tự mở thiệp khi truy cập; openDelay = thời gian chờ (mili giây)
   groom:'Văn Tuấn', bride:'Mai Anh',
-  dateISO:'2027-01-02T18:00+07:00', dateText:'02.01.2027',
+  dateISO:'2027-01-02T17:00:00+07:00', dateText:'02.01.2027',
   quote1:'"Hôn nhân là chuyện cả đời,', quote2:'Yêu người vừa ý, cưới người mình thương..."',
   groomParents:['ÔNG: PHÙNG VĂN BÌNH','BÀ: NGUYỄN THỊ PHƯƠNG'],
   brideParents:['ÔNG: LÊ ĐÌNH SƠN','BÀ: DƯƠNG THỊ MAI HIÊN'],
@@ -196,7 +196,7 @@ body.pre #card{opacity:0}#card{transition:opacity 1s}
 </section>
 <section class="s" style="padding-top:0">
   <div class="cr rv st"><div><h4 class="fl">CHÚ RỂ</h4><div class="script"><span class="wr" style="--d:.35s" id="gn"></span></div></div><div><h4 class="fr">CÔ DÂU</h4><div class="script"><span class="wr" style="--d:.95s" id="bn"></span></div></div></div>
-  <div class="gal2 rv st"><span class="ph" style="--z:126.5%;--x:-11.3%;--y:-21.9%"><img data-slot="g1" src="img/g1.jfif" alt=""></span><span class="ph" style="--z:132.4%;--x:-17%;--y:-27%"><img data-slot="g2" src="img/g2.jpg" alt=""></span></div>
+  <div class="gal2 rv st"><span class="ph" style="--z:126.5%;--x:-11.3%;--y:-21.9%"><img data-slot="g1" src="img/g1.jpg" alt=""></span><span class="ph" style="--z:132.4%;--x:-17%;--y:-27%"><img data-slot="g2" src="img/g2.jpg" alt=""></span></div>
 </section>
 
 <style>
@@ -251,7 +251,7 @@ body.pre #card{opacity:0}#card{transition:opacity 1s}
 </style>
 <section class="ev">
   <h3 class="rv st" data-split="c" style="--k:70ms">TIỆC CƯỚI</h3>
-  <div class="when rv">ĐƯỢC TỔ CHỨC VÀO LÚC 18:00, THỨ BẢY</div>
+  <div class="when rv">ĐƯỢC TỔ CHỨC VÀO LÚC 17:00, THỨ BẢY</div>
   <div class="dt rv st"><span class="b"><i><span>THÁNG 01</span></i></span><span class="n">2</span><span class="b"><i><span>NĂM 2027</span></i></span></div>
   <i class="rv" id="lunar"></i>
   <div class="pl rv" id="place"></div><div class="ad rv" style="--d:.12s" id="addr"></div>
@@ -729,11 +729,11 @@ async function rSend(){
     await rPost({id:rId,name,going,count,wish});
     rSentName=name;
     $('okTitle').textContent='Cảm ơn '+name+'!';
-    $('okText').textContent=going?`Gia đình đã nhận được xác nhận tham dự (${count} người). Hẹn gặp bạn lúc 18:00 ngày ${C.dateText}!`:'Gia đình đã nhận được phản hồi của bạn. Rất tiếc vì chưa thể gặp bạn trong ngày vui này.';
+    $('okText').textContent=going?`Gia đình đã nhận được xác nhận tham dự (${count} người). Hẹn gặp bạn lúc 17:00 ngày ${C.dateText}!`:'Gia đình đã nhận được phản hồi của bạn. Rất tiếc vì chưa thể gặp bạn trong ngày vui này.';
     rView('rsvpOk');$('okTitle').focus({preventScroll:true});
   }catch(err){
     console.error('RSVP:',err);
-    $('rmsg').textContent=`Xin chào gia đình, mình là ${name}. Mình ${$('ra').value} tiệc cưới ${C.groom} & ${C.bride} lúc 18:00 ngày ${C.dateText}`+(going?` (${count} người).`:'.')+(wish?`\nLời chúc: ${wish}`:'');
+    $('rmsg').textContent=`Xin chào gia đình, mình là ${name}. Mình ${$('ra').value} tiệc cưới ${C.groom} & ${C.bride} lúc 17:00 ngày ${C.dateText}`+(going?` (${count} người).`:'.')+(wish?`\nLời chúc: ${wish}`:'');
     const z=$('rzalo');if(C.rsvpPhone){z.hidden=false;z.href='https://zalo.me/'+C.rsvpPhone.replace(/\D/g,'')}
     rView('rsvpFail');mo.classList.add('on');$('failTitle').focus({preventScroll:true});
   }finally{rBusy=false;btns.forEach((b,i)=>{b.disabled=false;b.textContent=old[i]})}
@@ -753,7 +753,7 @@ $('rcopy').onclick=e=>copyText($('rmsg').textContent,e.target,'Sao chép');
 /* --- công cụ tạo link --- */
 const tool=$('tool');
 $('tb').value=location.origin+location.pathname;
-$('tt').value='Trân trọng kính mời {ten} đến dự tiệc cưới của '+C.groom+' & '+C.bride+' lúc 18:00, Thứ bảy 02/01/2027. Xem thiệp mời tại: {link}';
+$('tt').value='Trân trọng kính mời {ten} đến dự tiệc cưới của '+C.groom+' & '+C.bride+' lúc 17:00, Thứ bảy 02/01/2027. Xem thiệp mời tại: {link}';
 function buildLinks(){
   const base=$('tb').value.trim(),isArtifact=/claude\.ai|claudeusercontent/.test(base);
   const names=$('tl').value.split('\n').map(s=>s.replace(/^\s*\d+\s*[.)]\s*/,'').normalize('NFC').trim()).filter(Boolean);
